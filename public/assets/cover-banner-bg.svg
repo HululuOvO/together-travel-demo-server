@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 520" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="csky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#f2f7f9"/>
+      <stop offset="100%" stop-color="#dfeeec"/>
+    </linearGradient>
+    <radialGradient id="cdawn" cx="82%" cy="18%" r="48%">
+      <stop offset="0%" stop-color="#fff0d9" stop-opacity="0.8"/>
+      <stop offset="50%" stop-color="#e5f2f0" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#e5f2f0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cmtn1" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#96bcc2" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#d2e6e8" stop-opacity="0.08"/>
+    </linearGradient>
+    <linearGradient id="cmtn2" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#4e9491" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#a5cccb" stop-opacity="0.06"/>
+    </linearGradient>
+  </defs>
+  <rect width="1400" height="520" fill="url(#csky)"/>
+  <rect width="1400" height="520" fill="url(#cdawn)"/>
+  <path d="M420 380 Q 680 250 920 290 T 1400 170 L 1400 520 L 420 520 Z" fill="url(#cmtn1)"/>
+  <path d="M640 420 Q 920 270 1160 285 T 1400 220 L 1400 520 L 640 520 Z" fill="url(#cmtn2)"/>
+  <line x1="0" y1="390" x2="1400" y2="390" stroke="#15756a" stroke-opacity="0.08" stroke-width="1"/>
+  <ellipse cx="1050" cy="110" rx="180" ry="22" fill="#ffffff" fill-opacity="0.65"/>
+</svg>

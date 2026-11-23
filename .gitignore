@@ -1,0 +1,12 @@
+.env*
+!.env.example
+runtime/
+node_modules/
+dist/
+.preview/
+.DS_Store
+*.log
+*.pid
+vendor/
+work/
+evidence/

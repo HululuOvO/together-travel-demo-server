@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="bg-sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f2f6f8"/>
+      <stop offset="50%" stop-color="#edf3f5"/>
+      <stop offset="100%" stop-color="#e6f0ef"/>
+    </linearGradient>
+    <linearGradient id="mt-far" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3c6675" stop-opacity="0.11"/>
+      <stop offset="100%" stop-color="#3c6675" stop-opacity="0.01"/>
+    </linearGradient>
+    <linearGradient id="mt-mid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#15756a" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#15756a" stop-opacity="0.01"/>
+    </linearGradient>
+    <linearGradient id="mt-near" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#224354" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#224354" stop-opacity="0.01"/>
+    </linearGradient>
+    <filter id="soft-wash" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+  </defs>
+
+  <rect width="1440" height="900" fill="url(#bg-sky)"/>
+
+  <!-- Top-left gentle misty glow -->
+  <ellipse cx="180" cy="140" rx="360" ry="180" fill="#15756a" fill-opacity="0.045" filter="url(#soft-wash)"/>
+  <ellipse cx="1260" cy="210" rx="340" ry="170" fill="#2d52d4" fill-opacity="0.038" filter="url(#soft-wash)"/>
+
+  <!-- Soft distant ink-wash mountains along the bottom horizon (no messy lines) -->
+  <path d="M-40 900 L-40 690 C120 570 280 545 450 620 C620 695 790 520 980 575 C1150 625 1300 540 1480 600 L1480 900 Z" fill="url(#mt-far)" filter="url(#soft-wash)"/>
+  <path d="M-40 900 L-40 760 C160 660 340 675 540 735 C740 795 930 635 1140 690 C1290 730 1390 675 1480 710 L1480 900 Z" fill="url(#mt-mid)"/>
+  <path d="M220 900 C460 770 690 790 920 835 C1120 875 1290 775 1480 815 L1480 900 Z" fill="url(#mt-near)"/>
+</svg>

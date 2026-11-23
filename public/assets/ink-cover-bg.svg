@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 340" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f9fbfc"/>
+      <stop offset="55%" stop-color="#f1f7f8"/>
+      <stop offset="100%" stop-color="#e5f1ef"/>
+    </linearGradient>
+    <linearGradient id="far-peak" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#3c6675" stop-opacity="0.22"/>
+      <stop offset="70%" stop-color="#4e7a86" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#4e7a86" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="mid-peak" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#15756a" stop-opacity="0.24"/>
+      <stop offset="75%" stop-color="#15756a" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#15756a" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="near-peak" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1d3c4d" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#1d3c4d" stop-opacity="0.01"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="wash" x="-5%" y="-10%" width="110%" height="120%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+
+  <rect width="1100" height="340" fill="url(#sky)"/>
+
+  <!-- Far misty mountain range sweeping across center -->
+  <path d="M180 340 L260 220 C310 148 370 112 435 138 C495 162 535 76 605 92 C668 106 712 164 778 140 C840 118 895 152 965 128 L1100 175 L1100 340 Z" fill="url(#far-peak)" filter="url(#wash)"/>
+
+  <!-- Mid jade ink mountain peaks right in the center gap -->
+  <path d="M260 340 C340 245 410 185 485 206 C550 224 605 142 685 168 C750 188 805 225 890 198 L1100 242 L1100 340 Z" fill="url(#mid-peak)"/>
+
+  <!-- Near ink wash ridge -->
+  <path d="M360 340 C445 278 525 256 615 276 C695 294 765 245 860 264 L1100 296 L1100 340 Z" fill="url(#near-peak)"/>
+
+  <!-- Delicate mist ribbon separating peaks -->
+  <path d="M280 238 Q480 206 680 232 T1020 222 L1020 266 Q720 278 480 258 T280 268 Z" fill="url(#mist)" filter="url(#wash)"/>
+
+  <!-- Expressive Chinese calligraphy mountain ridge strokes -->
+  <path d="M312 184 Q388 122 456 146 T588 98" fill="none" stroke="#1d3c4d" stroke-opacity="0.24" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M442 204 Q530 162 622 172 T748 158" fill="none" stroke="#15756a" stroke-opacity="0.28" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M390 272 Q495 246 615 268" fill="none" stroke="#1d3c4d" stroke-opacity="0.16" stroke-width="1.8" stroke-linecap="round"/>
+
+  <!-- Subtle winding river strokes in center foreground -->
+  <path d="M420 302 Q510 288 595 304 T765 298" fill="none" stroke="#15756a" stroke-opacity="0.22" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M465 316 Q545 308 635 318" fill="none" stroke="#2d52d4" stroke-opacity="0.14" stroke-width="1.3" stroke-linecap="round"/>
+
+  <!-- Minimal ink sailboat silhouette in center river -->
+  <g transform="translate(534, 272)" opacity="0.58">
+    <path d="M0 16 Q16 21 34 16 L28 20 Q16 23 5 20 Z" fill="#1d3c4d"/>
+    <path d="M16 15 L16 1 L26 13 Z" fill="#15756a" fill-opacity="0.65"/>
+    <path d="M14 15 L14 4 L7 14 Z" fill="#2d52d4" fill-opacity="0.45"/>
+  </g>
+
+  <!-- Distant ink birds in center sky -->
+  <path d="M462 78 q6 -5 12 0 q6 -5 12 0" fill="none" stroke="#3c6675" stroke-opacity="0.42" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M498 94 q4.5 -4 9 0 q4.5 -4 9 0" fill="none" stroke="#3c6675" stroke-opacity="0.32" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M532 72 q4 -3.5 8 0 q4 -3.5 8 0" fill="none" stroke="#3c6675" stroke-opacity="0.26" stroke-width="1.2" stroke-linecap="round"/>
+
+  <!-- Small terracotta travel seal chop (游) -->
+  <g transform="translate(612, 62)" opacity="0.48">
+    <rect x="0" y="0" width="22" height="22" rx="4" fill="none" stroke="#b55a2c" stroke-width="1.6"/>
+    <text x="11" y="16" text-anchor="middle" font-size="13" font-weight="700" fill="#b55a2c" font-family="Songti SC, STSong, Noto Serif SC, serif">游</text>
+  </g>
+</svg>

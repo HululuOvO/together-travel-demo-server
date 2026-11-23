@@ -1,0 +1,17 @@
+.git
+.gitignore
+.env
+.env.*
+!.env.example
+runtime/
+vendor/
+dist/
+test/
+docs/
+evidence/
+work/
+.preview/
+node_modules/
+*.log
+*.pid
+.DS_Store

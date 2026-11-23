@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6f9fb"/>
+      <stop offset="52%" stop-color="#eaf2f6"/>
+      <stop offset="100%" stop-color="#dcebe9"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="76%" cy="22%" r="36%">
+      <stop offset="0%" stop-color="#fff4dc" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#fde8c6" stop-opacity="0.4"/>
+      <stop offset="100%" stop-color="#fde8c6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="mtn-far" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#b8d1da" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#d5e5ea" stop-opacity="0.25"/>
+    </linearGradient>
+    <linearGradient id="mtn-mid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7fa9b0" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#b7d2d4" stop-opacity="0.28"/>
+    </linearGradient>
+    <linearGradient id="mtn-near" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3c7a7c" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#15756a" stop-opacity="0.42"/>
+    </linearGradient>
+    <linearGradient id="sea" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#dcecf0" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#bddbe0" stop-opacity="0.8"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <rect width="1600" height="900" fill="url(#sun)"/>
+  <!-- Soft morning clouds -->
+  <ellipse cx="1180" cy="190" rx="220" ry="34" fill="#ffffff" fill-opacity="0.65"/>
+  <ellipse cx="1310" cy="225" rx="160" ry="24" fill="#ffffff" fill-opacity="0.5"/>
+  <ellipse cx="860" cy="160" rx="140" ry="20" fill="#ffffff" fill-opacity="0.45"/>
+  <!-- Far misty ridge -->
+  <path d="M0 640 Q 280 540 560 580 T 1120 470 T 1600 410 L 1600 900 L 0 900 Z" fill="url(#mtn-far)"/>
+  <!-- Calm turquoise bay -->
+  <rect x="0" y="645" width="1600" height="255" fill="url(#sea)"/>
+  <!-- Mid coastal headland -->
+  <path d="M520 675 Q 780 560 1050 535 T 1600 350 L 1600 900 L 520 900 Z" fill="url(#mtn-mid)"/>
+  <!-- Near sunlit hill & scenic road curve -->
+  <path d="M880 900 Q 1120 640 1360 540 T 1600 430 L 1600 900 Z" fill="url(#mtn-near)"/>
+  <path d="M1080 900 C 1180 760, 1340 675, 1600 620" fill="none" stroke="#ffffff" stroke-opacity="0.55" stroke-width="5" stroke-linecap="round"/>
+  <path d="M1088 900 C 1188 766, 1346 683, 1600 630" fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="10 10"/>
+  <!-- Gentle water reflection lines -->
+  <line x1="120" y1="720" x2="360" y2="720" stroke="#ffffff" stroke-opacity="0.45" stroke-width="2" stroke-linecap="round"/>
+  <line x1="220" y1="765" x2="520" y2="765" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2" stroke-linecap="round"/>
+  <line x1="60" y1="815" x2="290" y2="815" stroke="#ffffff" stroke-opacity="0.3" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

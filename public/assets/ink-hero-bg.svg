@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="paper-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f7f9fa"/>
+      <stop offset="60%" stop-color="#f0f5f7"/>
+      <stop offset="100%" stop-color="#e5efee"/>
+    </linearGradient>
+    <linearGradient id="ink-far" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5c7d88" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#9cb7be" stop-opacity="0.02"/>
+    </linearGradient>
+    <linearGradient id="ink-mid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2c5b63" stop-opacity="0.22"/>
+      <stop offset="70%" stop-color="#5a888b" stop-opacity="0.07"/>
+      <stop offset="100%" stop-color="#5a888b" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ink-near" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#183e4a" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#15756a" stop-opacity="0.04"/>
+    </linearGradient>
+    <filter id="ink-soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="10"/>
+    </filter>
+    <filter id="mist" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#paper-bg)"/>
+  <!-- Distant ink mountains (淡墨远山) -->
+  <path d="M-40 620 C 160 470, 320 430, 520 520 C 710 605, 860 390, 1080 420 C 1280 448, 1420 330, 1640 380 L 1640 920 L -40 920 Z" fill="url(#ink-far)" filter="url(#ink-soft)"/>
+  <!-- Mist band (山间云岚) -->
+  <ellipse cx="480" cy="610" rx="420" ry="52" fill="#ffffff" fill-opacity="0.65" filter="url(#mist)"/>
+  <ellipse cx="1180" cy="520" rx="380" ry="48" fill="#ffffff" fill-opacity="0.55" filter="url(#mist)"/>
+  <!-- Mid cyan-ink peaks (青黛中峰) -->
+  <path d="M-20 760 C 140 640, 290 610, 440 685 C 620 775, 820 550, 1020 565 C 1230 580, 1380 455, 1630 520 L 1630 920 L -20 920 Z" fill="url(#ink-mid)"/>
+  <!-- Subtle brush ridge lines (山脊墨线) -->
+  <path d="M840 585 Q 960 548 1065 572 T 1360 495" fill="none" stroke="#183e4a" stroke-opacity="0.14" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M120 675 Q 260 625 390 668" fill="none" stroke="#183e4a" stroke-opacity="0.11" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- Foreground soft ink slope & calm water strokes -->
+  <path d="M980 900 C 1140 760, 1340 720, 1620 675 L 1620 920 Z" fill="url(#ink-near)"/>
+  <line x1="120" y1="790" x2="340" y2="790" stroke="#15756a" stroke-opacity="0.12" stroke-width="1.5" stroke-linecap="round"/>
+  <line x1="210" y1="825" x2="490" y2="825" stroke="#15756a" stroke-opacity="0.09" stroke-width="1.2" stroke-linecap="round"/>
+  <!-- Delicate distant birds (飞鸟点缀) -->
+  <path d="M1120 260 q 8 -7 16 0 q 8 -7 16 0" fill="none" stroke="#485e6e" stroke-opacity="0.28" stroke-width="1.3" stroke-linecap="round"/>
+  <path d="M1165 282 q 6 -5 12 0 q 6 -5 12 0" fill="none" stroke="#485e6e" stroke-opacity="0.22" stroke-width="1.1" stroke-linecap="round"/>
+</svg>

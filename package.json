@@ -1,0 +1,14 @@
+{
+  "name": "together-travel",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env.local server.mjs",
+    "test": "node --test test/*.test.mjs",
+    "build:pages": "node scripts/build-pages.mjs",
+    "api:check": "node scripts/check-api.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

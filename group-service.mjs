@@ -11,12 +11,12 @@ import {conversationContext,validateTurn} from './conversation.mjs';
 const token=()=>randomBytes(32).toString('base64url');
 const digest=value=>createHash('sha256').update(String(value||'')).digest('hex');
 export class GroupService extends GroupCore {
- constructor({file,clock,liveEnabled=false,query=officialSearch,model,liveIntervalMs=LIVE_CHECK_MS,manualCooldownMs=60000,cacheMs=300000,dailyLimit=200}={}) {
+ constructor({file,clock,liveEnabled=false,liveOnly=false,query=officialSearch,model,liveIntervalMs=LIVE_CHECK_MS,manualCooldownMs=60000,cacheMs=300000,dailyLimit=200}={}) {
   super({clock,token,digest,
    load:()=>file&&existsSync(file)?JSON.parse(readFileSync(file,'utf8')):{},
    save:rooms=>{if(!file)return;mkdirSync(path.dirname(file),{recursive:true,mode:0o700});writeFileSync(file+'.tmp',JSON.stringify(rooms),{mode:0o600});renameSync(file+'.tmp',file);}
   });
-  this.file=file;this.liveEnabled=liveEnabled;this.providerQuery=query;this.model=model;
+  this.file=file;this.liveEnabled=liveEnabled;this.liveOnly=!!liveOnly;this.providerQuery=query;this.model=model;
   this.liveIntervalMs=Math.max(60000,liveIntervalMs);this.manualCooldownMs=manualCooldownMs;this.cacheMs=cacheMs;this.dailyLimit=dailyLimit;
   this.jobs=new Map();this.parses=new Set();this.queue=Promise.resolve();this.cache=new Map();
   this.usageFile=file?file+'.usage.json':null;
@@ -27,9 +27,13 @@ export class GroupService extends GroupCore {
   }
  }
  create(input={}) {
+  if(this.liveOnly){
+   if(!this.liveEnabled)fail('真实接口尚未开启，请先完成服务端配置。',503);
+   if(input.dataMode&&input.dataMode!=='live')fail('当前为正式服务，不支持创建模拟演练房间。',400);
+  }
   if(input.dataMode==='live'&&!this.liveEnabled)fail('真实接口尚未开启；原模拟旅行可以继续。',503);
   const result=super.create(input),r=this.rooms[result.roomId];
-  r.dataMode=input.dataMode==='live'?'live':'simulation';r.liveIntervalMs=this.liveIntervalMs;
+  r.dataMode=(this.liveOnly||input.dataMode==='live')?'live':'simulation';r.liveIntervalMs=this.liveIntervalMs;
   this.commit(r);result.room=this.project(r,result.memberId);return result;
  }
  project(room,id){const r=super.project(room,id);r.checkIntervalMs=room.dataMode==='live'?this.liveIntervalMs:CHECK_MS;
@@ -40,7 +44,7 @@ export class GroupService extends GroupCore {
  action(roomId,access,input={}) {
   const auth=this.authenticate(roomId,access),live=auth.room.dataMode==='live';
   if(input.revision!==auth.room.revision)fail('旅行刚有更新，已为你保留输入。请查看最新进度后再提交。',409);
-  if(live&&input.action==='scenario')fail('真实数据任务不支持人为降价或班次演练；请打开独立的流程演练。');
+  if((live||this.liveOnly)&&input.action==='scenario')fail('真实数据任务不支持人为降价或班次演练。');
   if(live&&['generate','refresh-live'].includes(input.action)){
    if(!this.liveEnabled)fail('真实接口已关闭，旧报价保留。',503);
    const errors=inputsReady(auth.room);if(errors.length)fail(errors.join('；'));

@@ -93,7 +93,7 @@ export async function collectSearchSnapshot(room,tasks,{query=officialSearch,clo
   }catch(e){
    if(signal?.aborted)throw Error('本轮查询已取消');
    // Provider error bodies may contain credentials or private inputs; never persist them.
-   results.push({id:task.id,command:task.command,consumers:task.consumers,stays:task.stays,status:'error',errorCode:e.code==='MISSING_FLYAI_KEY'?e.code:'PROVIDER_QUERY_FAILED',items:[]});
+   results.push({id:task.id,command:task.command,consumers:task.consumers,stays:task.stays,status:'error',errorCode:['MISSING_FLYAI_KEY','DAILY_LIMIT_EXCEEDED'].includes(e.code)?e.code:'PROVIDER_QUERY_FAILED',items:[]});
   }
   onProgress({done:results.length,total:tasks.length});
  }

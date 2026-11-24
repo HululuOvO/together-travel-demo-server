@@ -2483,3 +2483,420 @@ html {
   .budget-split { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cost-overview-strip { grid-template-columns: 1fr; }
 }
+
+/* ==========================================================================
+   20. Ice-White & Sky-Blue Travel UI (1440 Desktop + 390 Mobile)
+   ========================================================================== */
+:root {
+  --paper: #f3f8fe;
+  --surface: #ffffff;
+  --raised: #ebf3fc;
+  --subtle: #f6faff;
+  --ink: #111827;
+  --secondary: #475569;
+  --muted: #64748b;
+  --line: #e4eef9;
+  --line-strong: #cfe0f4;
+
+  --blue: #229eff;
+  --blue-hover: #0e8aef;
+  --blue-soft: #e8f5ff;
+  --blue-border: #bae0ff;
+
+  --teal: #0d9488;
+  --teal-soft: #e6f9f5;
+  --teal-border: #99e6d8;
+
+  --warm: #d97706;
+  --warm-soft: #fef6e7;
+  --warm-border: #f8d99c;
+
+  --danger: #e11d48;
+  --r-ctrl: 12px;
+  --r-card: 16px;
+  --r-panel: 22px;
+  --max-app: 1200px;
+}
+
+html {
+  background: radial-gradient(circle at 14% 0%, rgba(34, 158, 255, 0.08), transparent 40%), #f3f8fe;
+}
+
+.top-shell {
+  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid var(--line);
+}
+
+.brand-bear {
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+}
+.brand-bear svg { width: 100%; height: 100%; display: block; }
+.brand-wordmark {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.brand-wordmark span { color: var(--blue); font-weight: 700; }
+
+.primary {
+  background: linear-gradient(180deg, #32a8ff 0%, #1d96f8 100%);
+  border-color: #1d96f8;
+  box-shadow: 0 6px 18px rgba(34, 158, 255, 0.28);
+}
+.primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #1f9eff 0%, #0e8aef 100%);
+  border-color: #0e8aef;
+  box-shadow: 0 8px 22px rgba(34, 158, 255, 0.34);
+}
+
+.panel, .create-card, #shared-brief, .summary-strip, .plan-card, .flow-step {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--r-panel);
+  box-shadow: 0 4px 20px rgba(15, 45, 85, 0.05);
+}
+
+/* Landing: 1440 Desktop side-by-side (sky cover + flight board | create card) */
+.hero-stage {
+  min-height: calc(100dvh - var(--topbar-h));
+  background: radial-gradient(circle at 18% 12%, rgba(34, 158, 255, 0.1), transparent 45%), #f3f8fe;
+  padding: 36px 24px 48px;
+}
+.hero-stage-inner {
+  max-width: var(--max-app);
+  grid-template-columns: minmax(0, 1.32fr) minmax(340px, 0.88fr);
+  gap: 28px;
+  align-items: start;
+}
+.hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* Sky-Blue Travel Cover + Subtle Travel-Journal Stamp */
+.sky-hero-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 28px 30px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #daf0ff 0%, #eef7ff 58%, #f9fcff 100%);
+  border: 1px solid #cce6ff;
+  box-shadow: 0 8px 28px rgba(34, 158, 255, 0.09);
+  overflow: hidden;
+}
+.sky-hero-text h1 {
+  font-size: clamp(32px, 3.2vw, 44px);
+  line-height: 1.18;
+  letter-spacing: -0.025em;
+  margin: 0 0 12px;
+  color: var(--ink);
+}
+.sky-hero-text h1 span { color: var(--blue); }
+.sky-hero-art { width: 210px; flex-shrink: 0; }
+.sky-hero-art svg { width: 100%; height: auto; display: block; }
+
+.journal-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #faf6ee;
+  border: 1px dashed #d8c8ae;
+  color: #6b573c;
+  font-size: 13px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Companion Flight Departure Board + Airline Tailfin */
+.flight-board-card {
+  margin-bottom: 20px;
+  padding: 20px 22px;
+}
+.flight-board-card .panel-title { margin-bottom: 14px; }
+.flight-board-card .panel-title h2 { font-size: 19px; }
+.flight-board-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.flight-board-row {
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #f5faff;
+  border: 1px solid #e4f0fb;
+}
+.flight-board-row.is-pending {
+  background: #fafcff;
+  border-style: dashed;
+}
+.fb-airline { min-width: 0; }
+.tailfin-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+.tailfin-svg {
+  width: 30px;
+  height: 22px;
+  flex-shrink: 0;
+  display: block;
+}
+.tailfin-text {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-width: 0;
+}
+.tailfin-text strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.tailfin-text small {
+  font: 500 12px/1 var(--data);
+  color: var(--muted);
+  white-space: nowrap;
+}
+.fb-route {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  min-width: 0;
+}
+.fb-route strong {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.fb-route small {
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.fb-time {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  justify-content: flex-end;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.fb-time span {
+  font-size: 14px;
+  color: var(--secondary);
+}
+.fb-time b {
+  font: 700 16px/1 var(--display);
+  color: var(--blue);
+}
+
+/* Room Overview Sky Cover */
+.trip-cover {
+  background: linear-gradient(135deg, #daf0ff 0%, #eff7ff 56%, #ffffff 100%);
+  border: 1px solid #cde6ff;
+  border-radius: 24px;
+}
+.trip-cover .cover-copy h1 {
+  font-size: clamp(34px, 3.6vw, 48px);
+  margin: 10px 0 8px;
+}
+
+/* Bailian Joint Narrative Highlight Card */
+.narrative-card {
+  background: linear-gradient(135deg, #edf7ff 0%, #f7fbff 100%);
+  border: 1px solid #bfe2ff;
+  border-left: 4px solid var(--blue);
+  color: #163a5f;
+  padding: 18px 22px;
+  border-radius: 16px;
+}
+.narrative-card strong {
+  display: block;
+  font-size: 16px;
+  color: #0c4a6e;
+  margin-bottom: 6px;
+}
+.narrative-card p { margin: 4px 0; font-size: 15px; line-height: 1.65; }
+.narrative-card .narrative-q { color: #b45309; font-weight: 500; }
+
+/* Flight rows inside Plan Detail with Airline Tailfin */
+.flight {
+  display: grid;
+  grid-template-columns: 24px 128px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  margin: 10px 0;
+}
+.flight-leg {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.flight-leg > div:not(.flight-track) { min-width: 68px; }
+.flight-leg strong { font: 600 20px/1.2 var(--display); display: block; font-variant-numeric: tabular-nums; }
+.flight-leg small { font-size: 13px; color: var(--muted); display: block; }
+
+/* Mint highlight for verifiable FlyAI reference price drops in Watch timeline */
+.events li.price-drop {
+  background: #ecfdf5;
+  border-radius: 12px;
+  padding: 10px 14px 10px 22px;
+  margin-bottom: 10px;
+  border-left: 3px solid #16a34a;
+}
+.events li.price-drop::before { background: #16a34a; left: -6px; top: 14px; }
+.events li.price-drop p { color: #166534; font-weight: 500; }
+
+/* Mobile 390px: Create-Trip First + Two-Row Flight Board */
+@media (max-width: 1024px) {
+  .hero-stage-inner { grid-template-columns: 1fr; gap: 20px; }
+}
+@media (max-width: 800px) {
+  .hero-stage { padding: 16px 16px 36px; min-height: auto; }
+  .hero-stage .create-card { order: -1; padding: 20px 18px; }
+  .sky-hero-card { padding: 20px 18px; gap: 12px; }
+  .sky-hero-art { width: 112px; }
+  .sky-hero-text h1 { font-size: 28px; }
+
+  .flight-board-card { padding: 16px 14px; }
+  .flight-board-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "airline time"
+      "route route";
+    gap: 8px 10px;
+    padding: 12px;
+  }
+  .fb-airline { grid-area: airline; }
+  .fb-time { grid-area: time; }
+  .fb-route {
+    grid-area: route;
+    justify-content: space-between;
+    padding-top: 6px;
+    border-top: 1px dashed #d8e7f6;
+  }
+  .tailfin-svg { width: 26px; height: 19px; }
+  .fb-time span { font-size: 13px; }
+
+  .flight {
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "kind carrier price"
+      "leg leg leg";
+    gap: 8px;
+    padding: 10px;
+  }
+  .flight-kind { grid-area: kind; }
+  .flight-carrier { grid-area: carrier; }
+  .flight > b { grid-area: price; }
+  .flight-leg { grid-area: leg; padding-top: 6px; border-top: 1px dashed var(--line); }
+}
+
+/* Visitor / Organizer Entry, Live Status & Fallback Distinction */
+.visitor-card .lead {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--secondary);
+  margin: 0 0 18px;
+}
+.visitor-recent {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: var(--subtle);
+  border: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+.visitor-recent > span {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+.visitor-recent .inline-actions { margin-top: 0; }
+.visitor-hint {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line-strong);
+}
+.visitor-hint strong {
+  display: block;
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+.visitor-hint p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.live-progress-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.live-progress-time {
+  margin-left: auto;
+  font: 13px var(--data);
+  color: var(--muted);
+}
+.live-progress-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+  font-size: 14px;
+}
+.conversation-title-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.intake-source-badge {
+  padding: 3px 10px;
+  font-size: 12px;
+}
+.chat-error p { margin: 0 0 8px; }
+.chat-error-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--secondary);
+}
+.chat-error-actions button {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+

@@ -1,0 +1,32 @@
+{
+  "status": 0,
+  "data": {
+    "itemList": [
+      {
+        "ticketPrice": 900,
+        "totalDuration": 1650,
+        "journeys": [
+          {
+            "segments": [
+              {
+                "depDateTime": "2026-10-23 20:00:00",
+                "arrDateTime": "2026-10-23 22:00:00",
+                "depStationName": "浦东机场",
+                "arrStationName": "兰州机场",
+                "arrCityName": "兰州",
+                "marketingTransportNo": "TEST100"
+              },
+              {
+                "depDateTime": "2026-10-24 21:30:00",
+                "arrDateTime": "2026-10-24 23:30:00",
+                "depStationName": "兰州机场",
+                "arrStationName": "天府机场",
+                "marketingTransportNo": "TEST200"
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

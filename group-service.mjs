@@ -119,15 +119,19 @@ export class GroupService extends GroupCore {
      const key=JSON.stringify([command,args]),cached=this.cache.get(key);
      if(job.kind!=='watch'&&cached&&this.clock()-cached.at<this.cacheMs)return {...clone(cached.value),cached:true};
      const day=new Date(this.clock()).toISOString().slice(0,10),used=Object.values(this.rooms).reduce((n,r)=>n+(r.liveQuota?.day===day?r.liveQuota.calls:0),0);
-     if(used>=this.dailyLimit)throw Error('本机今日调用预算用尽');
+     if(used>=this.dailyLimit)throw Object.assign(Error('本机今日调用预算用尽'),{code:'DAILY_LIMIT_EXCEEDED'});
      const r=clone(this.rooms[roomId]);r.liveQuota={day,calls:(r.liveQuota?.day===day?r.liveQuota.calls:0)+1};this.commit(r);
      const value=await this.providerQuery(command,args,meta);this.cache.set(key,{at:this.clock(),value:clone(value)});return value;
     },onProgress:progress=>{if(!active())return;const r=clone(this.rooms[roomId]);r.liveQuery={...r.liveQuery,status:'running',...progress};this.commit(r);}});
    if(!active()){const r=clone(this.rooms[roomId]);r.liveQuery={...r.liveQuery,status:'discarded',message:'条件或授权已变，旧响应未应用。'};this.commit(r);return;}
-   const r=clone(this.rooms[roomId]);r.liveQuery={...r.liveQuery,status:result.providerFailed?'error':'done',finishedAt:this.clock(),message:result.providerFailed?'部分查询失败，保留上次成功方案。':result.plans.length?'真实候选已更新，完整核价仍待补齐。':'本轮未找到满足条件的候选。',receipts:result.snapshots.flatMap(s=>s.results.map(x=>({id:x.id,command:x.command,status:x.status,queriedAt:x.queriedAt,cached:x.cached===true,count:x.items.length})))};
+   const r=clone(this.rooms[roomId]),receipts=result.snapshots.flatMap(s=>s.results.map(x=>({id:x.id,command:x.command,status:x.status,queriedAt:x.queriedAt,cached:x.cached===true,count:x.items.length,...(x.errorCode?{errorCode:x.errorCode}:{})})));
+   const quotaHit=receipts.some(x=>x.errorCode==='DAILY_LIMIT_EXCEEDED');
+   const outcome=quotaHit?'quota':result.providerFailed?'provider-error':result.plans.length?'quotes':'empty';
+   const message=quotaHit?'今日飞猪查询额度已用尽，保留上次成功方案；未使用模拟替代。':result.providerFailed?'部分飞猪查询失败或超时，保留上次成功方案；未使用模拟替代。':result.plans.length?'真实候选已更新，税费、房型与库存仍待飞猪核价。':'飞猪已返回结果，但本轮无满足全部限制的机酒组合。';
+   r.liveQuery={...r.liveQuery,status:result.providerFailed?'error':'done',outcome,finishedAt:this.clock(),message,receipts};
    if(job.kind==='watch'){applyLiveWatch(r,result,this.clock(),this.liveIntervalMs);}
    else if(!result.providerFailed){r.candidates=result.plans;r.planErrors=result.errors;r.narrative=result.narrative?{...result.narrative,conditionVersion:original.conditionVersion,queryVersion:result.queryVersion}:null;log(r,result.plans.length?'已根据全部成员条件生成真实机酒候选，等待大家核对。':'本轮未取得可行组合，原方案保留。',this.clock(),result.plans.length?'info':'decision');}
-   else r.planErrors=result.errors;
+   else r.planErrors=quotaHit?['今日飞猪查询额度已用尽，请明天或调整日限额后再查，当前未用模拟替代。']:result.errors;
    if(!result.providerFailed){r.liveSnapshot=result.snapshots;r.liveLastSuccessAt=this.clock();}
    this.commit(r);
   }catch{
